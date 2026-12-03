@@ -1,0 +1,37 @@
+<Window x:Class="TaskList.EditTaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="编辑任务"
+        Width="440"
+        Height="330"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource WindowBackgroundBrush}"
+        FontFamily="Microsoft YaHei UI"
+        Foreground="{StaticResource TextBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="编辑任务" FontSize="20" FontWeight="Bold"/>
+
+        <StackPanel Grid.Row="1" Margin="0,18,0,0">
+            <TextBlock Text="任务名称" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="NameBox" MaxLength="100"/>
+
+            <TextBlock Text="截止日期" Style="{StaticResource FieldLabel}" Margin="2,16,0,7"/>
+            <DatePicker x:Name="DeadlinePicker" SelectedDateChanged="DeadlinePicker_SelectedDateChanged"/>
+
+            <TextBlock x:Name="HintText" FontSize="12" Margin="2,8,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="取消" Width="88" Style="{StaticResource SecondaryButton}" IsCancel="True"/>
+            <Button Content="保存" Width="96" Margin="10,0,0,0" Style="{StaticResource BaseButton}" IsDefault="True" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
